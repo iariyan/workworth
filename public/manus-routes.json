@@ -1,0 +1,44 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "WorkWorth"
+    },
+    {
+      "path": "/hourly-rate-calculator",
+      "title": "Freelance Hourly Rate Calculator"
+    },
+    {
+      "path": "/freelance-project-pricing-calculator",
+      "title": "Freelance Project Pricing Calculator"
+    },
+    {
+      "path": "/freelance-income-calculator",
+      "title": "Freelance Income Calculator"
+    },
+    {
+      "path": "/upwork-fee-calculator",
+      "title": "Upwork Fee Calculator"
+    },
+    {
+      "path": "/freelance-quote-generator",
+      "title": "Freelance Quote Generator"
+    },
+    {
+      "path": "/monthly-retainer-calculator",
+      "title": "Freelance Retainer Calculator"
+    },
+    {
+      "path": "/about",
+      "title": "About WorkWorth"
+    },
+    {
+      "path": "/privacy",
+      "title": "WorkWorth Privacy"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact WorkWorth"
+    }
+  ]
+}

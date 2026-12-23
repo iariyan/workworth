@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Freelance Project Pricing Calculator | WorkWorth</title>
+  <meta name="description" content="Price a freelance project with a visible breakdown for labor, revision hours, contingency, rush work, and additional expenses.">
+  <meta name="keywords" content="freelance project pricing, project quote calculator, revision estimate, rush fee">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorkWorth">
+  <meta property="og:title" content="Freelance Project Pricing Calculator | WorkWorth">
+  <meta property="og:description" content="Price a freelance project with a visible breakdown for labor, revision hours, contingency, rush work, and additional expenses.">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Freelance Project Pricing Calculator | WorkWorth">
+  <meta name="twitter:description" content="Price a freelance project with a visible breakdown for labor, revision hours, contingency, rush work, and additional expenses.">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+</head>
+<body data-page="project">
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="wordmark" href="/" aria-label="WorkWorth home"><span class="wordmark-mark" aria-hidden="true">W</span><span>WorkWorth</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button><nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="/#tools">Tools</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a class="nav-cta" href="/hourly-rate-calculator/">Start with your rate</a></nav></div></header>
+<main id="main"><section class="page-heading"><div class="page-heading-inner"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Project pricing · 02</span></nav><p class="eyebrow">Project pricing · 02</p><h1>Price the work, including the parts clients do not see.</h1><p class="page-intro">Build a project estimate from effort, revisions, uncertainty, timing, and out-of-pocket costs—without hiding the math.</p></div></section><section class="calculator-section" aria-label="Interactive Price the work, including the parts clients do not see."><div class="tool-layout"><div class="tool-input-column"><div class="tool-panel-top"><div><span class="panel-index">WORKSHEET / PROJECT</span><h2>Your assumptions</h2></div><span class="panel-state">Calculated in this browser</span></div><form class="calculator-form" data-calculator="project" novalidate>
+      <fieldset><legend>Project estimate</legend><div class="field-grid"><div class="field">
+      <label for="project-currency">Currency <span class="required-mark" aria-hidden="true">*</span></label>
+      <select id="project-currency" name="currency" data-field="currency" aria-describedby="project-currency-help project-currency-error" required><option value="USD">USD — US dollar</option><option value="CAD">CAD — Canadian dollar</option><option value="GBP">GBP — British pound</option><option value="EUR">EUR — euro</option><option value="AUD">AUD — Australian dollar</option><option value="NZD">NZD — New Zealand dollar</option><option value="INR">INR — Indian rupee</option><option value="JPY">JPY — Japanese yen</option></select>
+      <p class="field-help" id="project-currency-help">Formatting only; no currency conversion.</p>
+      <p class="field-error" id="project-currency-error" hidden></p>
+    </div><div class="field">
+      <label for="project-baseHours">Base work hours <span class="required-mark" aria-hidden="true">*</span></label>
+      <input id="project-baseHours" name="baseHours" data-field="baseHours" type="number" inputmode="decimal" step="0.25" min="0" aria-describedby="project-baseHours-help project-baseHours-error" aria-invalid="false" required>
+      <p class="field-help" id="project-baseHours-help">Project effort before any separate revision hours.</p>
+      <p class="field-error" id="project-baseHours-error" hidden></p>
+    </div><div class="field">
+      <label for="project-revisionHours">Included revision hours</label>
+      <input id="project-revisionHours" name="revisionHours" data-field="revisionHours" type="number" inputmode="decimal" step="0.25" min="0" aria-describedby="project-revisionHours-help project-revisionHours-error" aria-invalid="false">
+      <p class="field-help" id="project-revisionHours-help">Only add revision effort not already counted in base hours.</p>
+      <p class="field-error" id="project-revisionHours-error" hidden></p>
+    </div><div class="field">
+      <label for="project-hourlyRate">Hourly rate <span class="required-mark" aria-hidden="true">*</span></label>
+      <input id="project-hourlyRate" name="hourlyRate" data-field="hourlyRate" type="number" inputmode="decimal" step="0.01" min="0" aria-describedby="project-hourlyRate-help project-hourlyRate-error" aria-invalid="false" required>
+      <p class="field-help" id="project-hourlyRate-help">Use your own rate or the result from the hourly rate tool.</p>
+      <p class="field-error" id="project-hourlyRate-error" hidden></p>
+    </div><div class="field">
+      <label for="project-contingencyRate">Complexity / contingency (%)</label>
+      <input id="project-contingencyRate" name="contingencyRate" data-field="contingencyRate" type="number" inputmode="decimal" step="0.1" min="0" max="100" aria-describedby="project-contingencyRate-help project-contingencyRate-error" aria-invalid="false">
+      <p class="field-help" id="project-contingencyRate-help">An optional allowance applied to labor only.</p>
+      <p class="field-error" id="project-contingencyRate-error" hidden></p>
+    </div><div class="field">
+      <label for="project-rushRate">Rush adjustment (%)</label>
+      <input id="project-rushRate" name="rushRate" data-field="rushRate" type="number" inputmode="decimal" step="0.1" min="0" max="100" aria-describedby="project-rushRate-help project-rushRate-error" aria-invalid="false">
+      <p class="field-help" id="project-rushRate-help">An optional timing adjustment applied to labor only.</p>
+      <p class="field-error" id="project-rushRate-error" hidden></p>
+    </div><div class="field">
+      <label for="project-expenses">Additional expenses</label>
+      <input id="project-expenses" name="expenses" data-field="expenses" type="number" inputmode="decimal" step="0.01" min="0" aria-describedby="project-expenses-help project-expenses-error" aria-invalid="false">
+      <p class="field-help" id="project-expenses-help">Travel, materials, or other project costs added after labor adjustments.</p>
+      <p class="field-error" id="project-expenses-error" hidden></p>
+    </div></div></fieldset>
+      <div class="form-actions"><button class="button button-primary" type="submit">Calculate estimate</button><button class="button button-secondary" type="button" data-load-example>Load example</button><button class="text-button" type="reset">Clear inputs</button></div>
+      <p class="sample-status" data-sample-status role="status" aria-live="polite"></p>
+    </form></div><section class="result-panel" aria-labelledby="result-heading"><div class="result-panel-top"><div><span class="panel-index">OUTPUT / BREAKDOWN</span><h2 id="result-heading">Your estimate</h2></div><span class="result-mark" aria-hidden="true">W.</span></div><div class="result-empty" data-result-empty><span class="empty-rule" aria-hidden="true"></span><p>Enter your assumptions or load the labeled example to see the breakdown.</p></div><div class="result-error" data-result-error role="alert" hidden></div><div class="result-content" data-result-content role="status" aria-live="polite" hidden><p class="result-overline" data-result-overline></p><p class="result-primary" data-result-primary></p><p class="result-subtitle" data-result-subtitle></p><dl class="result-details" data-result-details></dl><p class="result-footnote" data-result-footnote></p><button class="button button-secondary copy-button" type="button" data-copy-result>Copy breakdown</button><p class="copy-status" data-copy-status role="status" aria-live="polite"></p></div></section></div></section><section class="method-section"><div class="section-kicker"><span>HOW IT WORKS</span><span>Assumptions matter</span></div><div class="method-copy"><div><h2>Show the working, not just the answer.</h2><p>Enter revision hours only when they are not already included in the base estimate. Contingency and rush adjustments apply to labor, not expenses.</p></div><div class="formula-block"><span class="formula-label">Calculation</span><p>Labor = (base hours + included revision hours) × hourly rate. Adjusted labor = labor × (1 + contingency) × (1 + rush rate). Estimate = adjusted labor + expenses.</p></div><div class="example-block"><span class="formula-label">Worked example · illustrative</span><p>Illustrative case: 20 base hours plus four revision hours at $80/hour, 10% contingency, 15% rush adjustment, and $120 in expenses produce an estimated quote of $2,548.80.</p></div></div></section><section class="faq-section"><div class="section-kicker"><span>FAQ</span><span>Practical answers</span></div><div class="faq-list"><details><summary>Are revision rounds included automatically?</summary><p>No. Enter only revision hours not already counted in base work hours, to avoid double counting.</p></details><details><summary>What do contingency and rush adjustments affect?</summary><p>Both adjustments apply to labor in sequence. Additional expenses are added afterward without either adjustment.</p></details></div></section><section class="related-section"><div class="section-kicker"><span>KEEP GOING</span><span>Related tools</span></div><div class="related-links"><a href="/hourly-rate-calculator/"><span class="related-kicker">Rate planning · 01</span><strong>Build an hourly rate around the income you want to keep.</strong><span class="tool-arrow" aria-hidden="true">→</span></a><a href="/freelance-quote-generator/"><span class="related-kicker">Client-ready documents · 05</span><strong>Put a clear price in a client-ready quote.</strong><span class="tool-arrow" aria-hidden="true">→</span></a><a href="/monthly-retainer-calculator/"><span class="related-kicker">Recurring work · 06</span><strong>Make recurring work add up month after month.</strong><span class="tool-arrow" aria-hidden="true">→</span></a></div></section></main>
+<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">W</span><span>WorkWorth</span></a><p>Know Your Worth. Price Your Work.</p><p class="footer-note">Planning estimates, not tax or legal advice.</p></div><div class="footer-tools"><h2>Tools</h2><nav aria-label="Calculator tools"><a href="/hourly-rate-calculator/">Build an hourly rate around the income you want to keep.</a><a href="/freelance-project-pricing-calculator/">Price the work, including the parts clients do not see.</a><a href="/freelance-income-calculator/">See what remains after the business costs.</a><a href="/upwork-fee-calculator/">Use the rate on your contract, not a guess.</a><a href="/freelance-quote-generator/">Put a clear price in a client-ready quote.</a><a href="/monthly-retainer-calculator/">Make recurring work add up month after month.</a></nav></div><div class="footer-about"><h2>About</h2><a href="/about/">About WorkWorth</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div></div><div class="footer-bottom"><span>© 2026 WorkWorth</span><span>Clear assumptions. Better estimates.</span></div></footer><script type="module" src="/assets/js/app.mjs"></script>
+</body>
+</html>
