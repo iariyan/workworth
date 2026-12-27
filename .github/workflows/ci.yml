@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calculator tests
+        run: node --test tests/calculators.test.mjs
+      - name: Build site
+        run: python3 tools/build_site.py
+      - name: Generated output is committed
+        run: git diff --exit-code -- public
+      - name: Site checks (links, metadata, schema, labels)
+        run: python3 tools/check_site.py
