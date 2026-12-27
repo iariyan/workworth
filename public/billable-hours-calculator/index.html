@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('ww-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+<meta name="theme-color" content="#0f766e">
+<meta name="robots" content="noindex,nofollow">
+<title>Billable Hours Calculator | WorkWorth</title>
+<meta name="description" content="Find your real billable hours and utilisation rate from your working week, then see what that capacity is worth at your hourly rate over a full year.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WorkWorth">
+<meta property="og:title" content="Billable Hours Calculator | WorkWorth">
+<meta property="og:description" content="Find your real billable hours and utilisation rate from your working week, then see what that capacity is worth at your hourly rate over a full year.">
+<meta property="og:image" content="/assets/og.svg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Billable Hours Calculator | WorkWorth">
+<meta name="twitter:description" content="Find your real billable hours and utilisation rate from your working week, then see what that capacity is worth at your hourly rate over a full year.">
+<meta name="twitter:image" content="/assets/og.svg">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=e9344f0a1c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Billable hours calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "/billable-hours-calculator/", "description": "Find your real billable hours and utilisation rate from your working week, then see what that capacity is worth at your hourly rate over a full year.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Runs entirely in the browser; no account required."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good utilisation rate for a freelancer?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single right number, but many solo freelancers land between 60% and 75%. Agencies often target higher because staff there do less of their own marketing. If you are consistently above 85%, you probably have no time left to find the next client."}}, {"@type": "Question", "name": "What counts as non-billable time?", "acceptedAnswer": {"@type": "Answer", "text": "Email, invoicing, proposals, marketing, learning, bookkeeping and time between projects. Some client communication may be billable if your agreement says so. The honest test is simple: can you put it on an invoice?"}}, {"@type": "Question", "name": "How do I increase billable hours without working longer?", "acceptedAnswer": {"@type": "Answer", "text": "Batch admin into set blocks, template the documents you send repeatedly, and say no to meetings without an agenda. Fewer, larger clients usually means less unpaid coordination than many small ones. Small leaks, fixed weekly, add up to real hours."}}, {"@type": "Question", "name": "Why does this matter for my hourly rate?", "acceptedAnswer": {"@type": "Answer", "text": "Because your rate is your income goal divided by billable hours, not by hours at your desk. Overstate the hours and the rate comes out too low, every single week. This calculator gives you the honest denominator."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Billable hours calculator", "item": "/billable-hours-calculator/"}]}]}</script>
+
+</head>
+<body data-page="billable">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="wordmark" href="/" aria-label="WorkWorth home"><span class="wordmark-mark" aria-hidden="true">W</span><span>WorkWorth</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+<nav id="primary-nav" class="primary-nav" aria-label="Main navigation"><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<a class="nav-cta" href="/hourly-rate-calculator/">Start with your rate</a>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a7 7 0 0 0 9.2 9.2Z"/></svg></button>
+</nav></div></header>
+<main id="main"><section class="page-heading"><div class="page-heading-inner"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Billable hours calculator</span></nav><p class="eyebrow">Time</p><h1>Freelance billable hours calculator</h1><p class="page-intro">You do not have forty billable hours in a forty-hour week, and pretending otherwise is how rates end up too low. This calculator separates the hours clients pay for from the admin, marketing and gaps that fill the rest of the week. Knowing your real capacity tells you what your rate must be — and whether you are actually full.</p></div></section><section class="calculator-section" aria-label="Billable hours calculator">
+<div class="tool-layout"><div class="tool-input-column">
+<div class="tool-panel-top"><div><span class="panel-index">Time</span><h2>Your assumptions</h2></div>
+<span class="panel-state">Calculated in this browser</span></div>
+<form class="calculator-form" data-calculator="billable" novalidate>
+<fieldset><legend>Rate and rounding</legend><div class="field-grid"><div class="field"><label for="billable-currency">Currency <span class="required-mark" aria-hidden="true">*</span></label><select id="billable-currency" name="currency" data-field="currency" aria-describedby="billable-currency-help billable-currency-error" required><option value="USD">USD — US dollar ($)</option><option value="EUR">EUR — Euro (€)</option><option value="GBP">GBP — British pound (£)</option><option value="CAD">CAD — Canadian dollar ($)</option><option value="AUD">AUD — Australian dollar ($)</option><option value="NZD">NZD — New Zealand dollar ($)</option><option value="CHF">CHF — Swiss franc (CHF)</option><option value="SEK">SEK — Swedish krona (kr)</option><option value="NOK">NOK — Norwegian krone (kr)</option><option value="DKK">DKK — Danish krone (kr)</option><option value="PLN">PLN — Polish złoty (zł)</option><option value="INR">INR — Indian rupee (₹)</option><option value="PKR">PKR — Pakistani rupee (Rs)</option><option value="BDT">BDT — Bangladeshi taka (৳)</option><option value="AED">AED — UAE dirham (د.إ)</option><option value="SAR">SAR — Saudi riyal (ر.س)</option><option value="TRY">TRY — Turkish lira (₺)</option><option value="ZAR">ZAR — South African rand (R)</option><option value="BRL">BRL — Brazilian real (R$)</option><option value="MXN">MXN — Mexican peso ($)</option><option value="SGD">SGD — Singapore dollar ($)</option><option value="HKD">HKD — Hong Kong dollar ($)</option><option value="JPY">JPY — Japanese yen (¥)</option><option value="KRW">KRW — South Korean won (₩)</option><option value="CNY">CNY — Chinese yuan (¥)</option><option value="IDR">IDR — Indonesian rupiah (Rp)</option><option value="PHP">PHP — Philippine peso (₱)</option><option value="VND">VND — Vietnamese đồng (₫)</option></select><p class="field-help" id="billable-currency-help">Formatting only; no conversion is performed.</p><p class="field-error" id="billable-currency-error" hidden></p></div><div class="field"><label for="billable-hourlyRate">Hourly rate <span class="required-mark" aria-hidden="true">*</span></label><input id="billable-hourlyRate" name="hourlyRate" data-field="hourlyRate" type="number" inputmode="decimal" step="any" min="0" aria-describedby="billable-hourlyRate-help billable-hourlyRate-error" aria-invalid="false" required><p class="field-help" id="billable-hourlyRate-help">Used for the amount to bill and effective rate.</p><p class="field-error" id="billable-hourlyRate-error" hidden></p></div><div class="field"><label for="billable-roundingMinutes">Rounding increment</label><select id="billable-roundingMinutes" name="roundingMinutes" data-field="roundingMinutes" aria-describedby="billable-roundingMinutes-help billable-roundingMinutes-error"><option value="0">No rounding</option><option value="6">6 minutes (0.1 h)</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select><p class="field-help" id="billable-roundingMinutes-help">Only if your contract specifies one.</p><p class="field-error" id="billable-roundingMinutes-error" hidden></p></div></div></fieldset><fieldset><legend>Time entries</legend><p class="field-help">One row per block of work. Untick Billable for admin, marketing and other unpaid time.</p><div class="line-items" data-entries><div class="entry-row" data-entry><div class="field"><label for="entry-desc-1">What was it?</label><input id="entry-desc-1" data-entry-description placeholder="Client work, admin, calls…"></div><div class="field"><label for="entry-hours-1">Hours</label><input id="entry-hours-1" data-entry-hours type="number" min="0" step="any" inputmode="decimal" required aria-invalid="false"></div><label class="entry-billable"><input type="checkbox" data-entry-billable checked> Billable</label><button class="remove-line" type="button" data-remove-entry aria-label="Remove entry 1">Remove</button></div><div class="entry-row" data-entry><div class="field"><label for="entry-desc-2">What was it?</label><input id="entry-desc-2" data-entry-description placeholder="Client work, admin, calls…"></div><div class="field"><label for="entry-hours-2">Hours</label><input id="entry-hours-2" data-entry-hours type="number" min="0" step="any" inputmode="decimal" required aria-invalid="false"></div><label class="entry-billable"><input type="checkbox" data-entry-billable checked> Billable</label><button class="remove-line" type="button" data-remove-entry aria-label="Remove entry 2">Remove</button></div></div><button class="button button-secondary" type="button" data-add-entry>Add an entry</button></fieldset>
+<div class="form-actions"><button class="button button-primary" type="submit">Calculate</button>
+<button class="button button-secondary" type="button" data-load-example>Load example</button>
+<button class="text-button" type="reset">Clear inputs</button></div>
+<p class="sample-status" data-sample-status role="status"></p>
+</form></div>
+<section class="result-panel" aria-labelledby="result-heading">
+<div class="result-panel-top"><div><span class="panel-index">Breakdown</span><h2 id="result-heading">Your estimate</h2></div>
+<span class="result-mark" aria-hidden="true">W.</span></div>
+<div aria-live="polite" data-result-announcer class="visually-hidden"></div>
+<div class="result-empty" data-result-empty><span class="empty-rule" aria-hidden="true"></span>
+<p>Enter your assumptions, or load the labelled example, and the breakdown appears here.</p></div>
+<div class="result-error" data-result-error role="alert" hidden></div>
+<div class="result-content" data-result-content hidden>
+<p class="result-overline" data-result-overline></p>
+<p class="result-primary" data-result-primary></p>
+<p class="result-subtitle" data-result-subtitle></p>
+<dl class="result-details" data-result-details></dl>
+<p class="result-footnote" data-result-footnote></p>
+<div class="script-block" data-script-block hidden><h3 data-script-title></h3>
+<p class="script-text" data-script-text></p>
+<button class="button button-secondary copy-button" type="button" data-copy-script>Copy script</button></div>
+<div class="result-actions">
+<button class="button button-secondary copy-button" type="button" data-copy-result>Copy breakdown</button>
+<button class="button button-secondary copy-button" type="button" data-share-link>Copy share link</button>
+<button class="button button-secondary copy-button" type="button" data-save-scenario>Save scenario</button>
+<button class="button button-secondary copy-button" type="button" data-download-csv>Download CSV</button>
+</div><p class="copy-status" data-copy-status role="status"></p>
+<div class="saved-scenarios" data-saved-scenarios hidden><h3>Saved on this device</h3>
+<ul data-saved-list></ul></div></div></section></div></section>
+
+<section class="method-section"><div class="section-kicker"><span>How it works</span></div>
+<div class="method-copy"><div><h2>Show the working, not just the answer.</h2><p>Track a normal week or two before trusting your guess; most people overestimate billable time by a surprising amount. Utilisation in the 60–75% range is common for solo freelancers who also do their own sales and admin. If yours is far lower, the problem may be too much unpaid work, too many small clients, or meetings that could be emails. Raising utilisation is often easier money than raising rates, but only up to the point where quality and sanity start to slip.</p></div>
+<div class="formula-block"><span class="formula-label">Formula</span><p>Utilisation = billable hours ÷ total working hours. Annual capacity value = billable hours per week × weeks worked × hourly rate.</p></div>
+<div class="example-block"><span class="formula-label">Worked example</span><p>Illustrative: in a 40-hour week you bill 28 hours, so your utilisation is 28 ÷ 40 = 70%. At $80 per hour that is $2,240 of billable work a week. Over 48 working weeks, 28 × 48 = 1,344 billable hours worth $107,520 before expenses and tax.</p></div>
+</div></section>
+<section class="faq-section"><div class="section-kicker"><span>Questions</span></div><div class="faq-list"><details><summary>What is a good utilisation rate for a freelancer?</summary><p>There is no single right number, but many solo freelancers land between 60% and 75%. Agencies often target higher because staff there do less of their own marketing. If you are consistently above 85%, you probably have no time left to find the next client.</p></details><details><summary>What counts as non-billable time?</summary><p>Email, invoicing, proposals, marketing, learning, bookkeeping and time between projects. Some client communication may be billable if your agreement says so. The honest test is simple: can you put it on an invoice?</p></details><details><summary>How do I increase billable hours without working longer?</summary><p>Batch admin into set blocks, template the documents you send repeatedly, and say no to meetings without an agenda. Fewer, larger clients usually means less unpaid coordination than many small ones. Small leaks, fixed weekly, add up to real hours.</p></details><details><summary>Why does this matter for my hourly rate?</summary><p>Because your rate is your income goal divided by billable hours, not by hours at your desk. Overstate the hours and the rate comes out too low, every single week. This calculator gives you the honest denominator.</p></details></div></section>
+<section class="related-section"><div class="section-kicker"><span>Keep going</span></div><div class="related-links"><a href="/hourly-rate-calculator/"><span class="related-kicker">Rates</span><strong>Hourly rate calculator</strong><small>Most freelancers pick an hourly rate by looking at what other people charge, then wonder why the money never quite adds up.</small><span class="tool-arrow" aria-hidden="true">→</span></a><a href="/day-rate-calculator/"><span class="related-kicker">Rates</span><strong>Day rate calculator</strong><small>Plenty of clients, especially agencies and production teams, buy time by the day rather than the hour.</small><span class="tool-arrow" aria-hidden="true">→</span></a><a href="/monthly-retainer-calculator/"><span class="related-kicker">Pricing</span><strong>Retainer calculator</strong><small>A retainer sells certainty on both sides: the client gets guaranteed access to your time, and you get income you can plan around.</small><span class="tool-arrow" aria-hidden="true">→</span></a></div></section></main>
+<footer class="site-footer"><div class="footer-main">
+<div class="footer-brand"><a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">W</span><span>WorkWorth</span></a>
+<p>Know your worth. Price your work.</p>
+<p class="footer-note">Free calculators for freelancers. Your numbers stay in your browser — no account, no upload.</p>
+<p class="footer-note">Planning estimates only, not tax, legal or financial advice.</p></div>
+<div class="footer-tools"><h2>Tools</h2><nav aria-label="Calculator tools"><a href="/hourly-rate-calculator/">Hourly rate calculator</a><a href="/freelance-project-pricing-calculator/">Project pricing calculator</a><a href="/freelance-income-calculator/">Income &amp; take-home calculator</a><a href="/upwork-fee-calculator/">Upwork fee calculator</a><a href="/platform-fee-calculator/">Platform fee comparison</a><a href="/freelance-quote-generator/">Quote generator</a><a href="/freelance-invoice-generator/">Invoice generator</a><a href="/monthly-retainer-calculator/">Retainer calculator</a><a href="/billable-hours-calculator/">Billable hours calculator</a><a href="/day-rate-calculator/">Day rate calculator</a><a href="/rate-raise-calculator/">Rate raise calculator</a><a href="/tax-set-aside-calculator/">Tax set-aside calculator</a><a href="/late-fee-calculator/">Late fee calculator</a></nav></div>
+<div class="footer-col"><h2>Guides</h2><nav aria-label="Guides"><a href="/guides/how-to-calculate-freelance-hourly-rate/">How to calculate your freelance hourly rate</a><a href="/guides/hourly-vs-fixed-price-freelance/">Hourly vs fixed price: which should you use?</a><a href="/guides/how-to-price-a-retainer/">How to price a freelance retainer</a><a href="/guides/upwork-vs-fiverr-fees/">Upwork vs Fiverr fees: what you actually keep</a><a href="/guides/quote-vs-invoice-freelance/">Quote vs invoice: what is the difference?</a><a href="/guides/how-to-raise-freelance-rates/">How to raise your freelance rates</a></nav></div>
+<div class="footer-col"><h2>WorkWorth</h2><nav aria-label="About WorkWorth">
+<a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms &amp; disclaimer</a><a href="/cookies/">Cookies &amp; local storage</a>
+<a href="https://github.com/iariyan/workworth" rel="noopener">Source on GitHub</a></nav></div>
+</div>
+<div class="footer-bottom"><span>© 2026 WorkWorth</span>
+<span>Clear assumptions. Better estimates.</span></div></footer>
+<noscript><p class="noscript-note">WorkWorth's calculators need JavaScript — the math runs in your browser, so there is no server version. The guides and explanations above still work.</p></noscript>
+<script type="module" src="/assets/js/app.mjs?v=e9344f0a1c"></script>
+</body>
+</html>
