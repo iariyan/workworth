@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="WorkWorth — Know your worth. Price your work.">
+  <rect width="1200" height="630" fill="#FAF7F1"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#0F766E"/>
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="90" y="215" font-size="96" fill="#17201D">Know your worth.</text>
+    <text x="90" y="325" font-size="96" font-style="italic" fill="#0F766E">Price your work.</text>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="92" y="420" font-size="34" fill="#475569">Free freelance calculators — rates, fees, quotes, invoices, retainers.</text>
+    <text x="92" y="475" font-size="28" fill="#475569">No account. Your numbers stay in your browser.</text>
+  </g>
+  <g>
+    <rect x="90" y="525" width="54" height="54" rx="12" fill="#0F766E"/>
+    <text x="117" y="564" font-family="Georgia, serif" font-size="34" fill="#FFFFFF" text-anchor="middle">W</text>
+    <text x="162" y="564" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#17201D">WorkWorth</text>
+  </g>
+  <g stroke="#D8E2DC" stroke-width="2">
+    <line x1="90" y1="500" x2="1110" y2="500"/>
+  </g>
+</svg>
