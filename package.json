@@ -1,0 +1,14 @@
+{
+  "name": "workworth",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free freelance pricing calculators that run entirely in the browser.",
+  "type": "module",
+  "scripts": {
+    "build": "python3 tools/build_site.py",
+    "test": "node --test tests/calculators.test.mjs",
+    "check": "python3 tools/check_site.py",
+    "serve": "python3 -m http.server 3000 --directory public"
+  },
+  "engines": { "node": ">=18" }
+}
