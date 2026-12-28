@@ -1,0 +1,47 @@
+name: Preview (GitHub Pages)
+
+# Free preview only: serves public/ under /workworth/ until a real domain
+# exists. The build stays noindex; SEO launch remains a separate step.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite root-absolute paths for the /workworth/ subpath
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path("public").rglob("*"):
+              if p.suffix in {".html", ".js", ".mjs", ".webmanifest", ".css", ".txt"}:
+                  s = p.read_text()
+                  s = s.replace('href="/', 'href="/workworth/')
+                  s = s.replace('src="/', 'src="/workworth/')
+                  s = s.replace('content="/assets', 'content="/workworth/assets')
+                  s = s.replace('register("/sw.js")', 'register("/workworth/sw.js")')
+                  s = s.replace('"/assets/', '"/workworth/assets/')
+                  s = s.replace('"start_url": "/"', '"start_url": "/workworth/"')
+                  s = s.replace('"scope": "/"', '"scope": "/workworth/"')
+                  p.write_text(s)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
