@@ -81,3 +81,101 @@ test("quote generator rounds each line to cents before totaling", () => {
   assert.deepEqual(result.items.map(item => item.lineTotal), [0.01, 0.01]);
   assert.equal(result.total, 0.02);
 });
+
+import { grossUpFee, comparePlatformFees, calculateDayRate, calculateRateRaise,
+  calculateTaxSetAside, calculateLateFee, calculateBillableHours } from "../public/assets/js/calculators.mjs";
+
+test("hourly rate with benefits and margin stays above the base example", () => {
+  const base = calculateHourlyRate({ takeHome: 60000, expenses: 12000, taxRate: 20, workingWeeks: 48, daysPerWeek: 5, billableHoursPerDay: 6 });
+  const full = calculateHourlyRate({ takeHome: 60000, expenses: 12000, benefits: 6000, profitMarginRate: 5, taxRate: 20, workingWeeks: 48, daysPerWeek: 5, billableHoursPerDay: 6 });
+  assert.ok(full.suggestedHourlyRate > base.suggestedHourlyRate);
+  assert.equal(full.benefits, 6000);
+});
+
+test("project discount, tax and deposit split", () => {
+  const r = calculateProjectPrice({ baseHours: 10, hourlyRate: 100, discountRate: 10, taxRate: 20, depositRate: 50 });
+  assert.equal(r.subtotal, 1000);
+  assert.equal(r.discountAmount, 100);
+  assert.equal(r.taxAmount, 180);
+  assert.equal(r.estimatedQuote, 1080);
+  assert.equal(r.depositAmount, 540);
+  assert.equal(r.balanceDue, 540);
+  assert.equal(r.effectiveHourlyRate, 108);
+});
+
+test("quote discount, tax and balance due", () => {
+  const r = calculateQuote([{ description: "Design", quantity: 1, unitPrice: 1000 }],
+    { discountRate: 10, taxRate: 10, amountPaid: 400 });
+  assert.equal(r.subtotal, 1000);
+  assert.equal(r.discountAmount, 100);
+  assert.equal(r.taxAmount, 90);
+  assert.equal(r.total, 990);
+  assert.equal(r.balanceDue, 590);
+});
+
+test("retainer overage is billed separately", () => {
+  const r = calculateRetainer({ includedHours: 20, hourlyRate: 100, discountRate: 10, overageHours: 3, overageRate: 125 });
+  assert.equal(r.monthlyEstimate, 1800);
+  assert.equal(r.overageAmount, 375);
+  assert.equal(r.totalWithOverage, 2175);
+  assert.equal(r.annualValue, 21600);
+});
+
+test("gross-up finds the charge that survives the fee", () => {
+  const r = grossUpFee({ desiredNet: 900, feeRate: 10 });
+  assert.equal(Math.round(r.chargeAmount), 1000);
+  assert.equal(Math.round(r.feeAmount), 100);
+  assert.throws(() => grossUpFee({ desiredNet: 100, feeRate: 100 }), /less than 100%/);
+});
+
+test("platform comparison picks the cheapest channel", () => {
+  const r = comparePlatformFees({ amount: 1000, channels: [
+    { name: "Fiverr", rate: 20 }, { name: "Stripe", rate: 2.9, fixed: 0.3 },
+    { name: "Direct", rate: 0 }] });
+  assert.equal(r.cheapestName, "Direct");
+  assert.equal(r.rows[0].fee, 200);
+  assert.ok(Math.abs(r.rows[1].fee - 29.3) < 1e-9);
+});
+
+test("day rate conversion with utilization", () => {
+  const r = calculateDayRate({ hourlyRate: 75, hoursPerDay: 6, daysPerWeek: 5, workingWeeks: 46, utilizationRate: 70 });
+  assert.equal(r.dayRate, 450);
+  assert.equal(r.annualGross, 103500);
+  assert.equal(r.annualAtUtilization, 72450);
+});
+
+test("rate raise by percent and by target", () => {
+  const pct = calculateRateRaise({ currentRate: 80, increaseRate: 10, hoursPerMonth: 80 });
+  assert.equal(pct.newRate, 88);
+  assert.equal(pct.extraPerYear, 7680);
+  const target = calculateRateRaise({ currentRate: 80, targetRate: 100, hoursPerMonth: 10 });
+  assert.equal(target.increasePercent, 25);
+  assert.throws(() => calculateRateRaise({ currentRate: 0, increaseRate: 10 }), /greater than 0/);
+});
+
+test("tax set-aside splits a payment", () => {
+  const r = calculateTaxSetAside({ paymentAmount: 4000, paymentsPerMonth: 2, taxRate: 25, expenseRate: 10 });
+  assert.equal(r.setAsidePerPayment, 1000);
+  assert.equal(r.spendablePerPayment, 2600);
+  assert.equal(r.setAsidePerQuarter, 6000);
+  assert.throws(() => calculateTaxSetAside({ paymentAmount: 100, taxRate: 80, expenseRate: 30 }), /less than 100%/);
+});
+
+test("late fee respects the grace period", () => {
+  const r = calculateLateFee({ invoiceAmount: 2500, annualRate: 12, daysLate: 30 });
+  assert.ok(Math.abs(r.lateFee - 24.6575) < 0.01);
+  const grace = calculateLateFee({ invoiceAmount: 2500, annualRate: 12, daysLate: 10, graceDays: 14, flatFee: 25 });
+  assert.equal(grace.lateFee, 0);
+  assert.equal(grace.totalDue, 2500);
+});
+
+test("billable hours rounding and effective rate", () => {
+  const r = calculateBillableHours([
+    { description: "Client", hours: 18.4, billable: true },
+    { description: "Admin", hours: 6, billable: false },
+  ], { hourlyRate: 90, roundingMinutes: 15 });
+  assert.equal(r.roundedBillableHours, 18.5);
+  assert.equal(r.amountToBill, 1665);
+  assert.equal(r.nonBillableHours, 6);
+  assert.ok(r.effectiveRate < 90);
+});
