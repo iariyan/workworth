@@ -54,7 +54,7 @@ Do not emit a canonical URL or absolute `og:url` until a real public origin is c
 
 ## Calculation contracts
 
-Keep pure calculation functions in `calculators.js` and test them directly using Node's built-in test runner when possible. Follow the formulas in the approved prompt and blueprint, including explicit operating-loss display and the stated order of adjustments. Format currencies without implying exchange-rate conversion.
+Keep pure calculation functions in `calculators.js` and test them directly using Node's built-in test runner when possible. Follow the documented formulas, including explicit operating-loss display and the stated order of adjustments. Format currencies without implying exchange-rate conversion.
 
 ## Accessibility, privacy, and quality
 
