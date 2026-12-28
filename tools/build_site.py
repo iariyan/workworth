@@ -29,7 +29,9 @@ from site_data import CURRENCIES, TOOLS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
-TODAY = date.today()
+# Pinned so builds are reproducible (CI diff-checks generated output);
+# bump when guide content is revised.
+TODAY = date(2026, 12, 27)
 YEAR = TODAY.year
 FEE_CHECKED = "2026-12-27"
 GITHUB_URL = "https://github.com/iariyan/workworth"
