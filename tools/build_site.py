@@ -946,7 +946,6 @@ self.addEventListener("fetch", (event) => {{
     else:
         (PUBLIC / "ads.txt").unlink(missing_ok=True)
 
-    (PUBLIC / "manus-routes.json").unlink(missing_ok=True)
 
 
 def main() -> None:
