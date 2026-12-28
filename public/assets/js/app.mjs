@@ -20,7 +20,7 @@ const EXAMPLES = {
   dayrate: { currency: "USD", hourlyRate: "75", hoursPerDay: "6", daysPerWeek: "5", workingWeeks: "46", utilizationRate: "70" },
   rateraise: { currency: "USD", currentRate: "80", increaseRate: "10", targetRate: "", hoursPerMonth: "80", clientName: "Alex", effectiveDate: "1 February 2027" },
   taxsetaside: { currency: "USD", paymentAmount: "4000", paymentsPerMonth: "2", taxRate: "25", expenseRate: "10" },
-  latefee: { currency: "USD", invoiceAmount: "2500", annualRate: "12", daysLate: "30", graceDays: "0", flatFee: "0", clientName: "Alex", invoiceRef: "invoice 2026-014" },
+  latefee: { currency: "USD", invoiceAmount: "2500", monthlyRate: "1.5", daysLate: "30", graceDays: "0", flatFee: "0", clientName: "Alex", invoiceRef: "invoice 2026-014" },
   billable: { currency: "USD", hourlyRate: "90", roundingMinutes: "15",
     entries: [
       { description: "Client project work", hours: "18.4", billable: true },
@@ -363,7 +363,7 @@ function viewFor(kind, v) {
     return { overline: "Day rate / conversion", primary: `${m(r.dayRate)} / day`,
       subtitle: "At your stated billable hours per day — before expenses and tax.",
       details: [["Day rate", m(r.dayRate)], ["Weekly rate", m(r.weeklyRate)],
-        ["Monthly average", m(r.monthlyAverage)], ["Annual gross (fully sold)", m(r.annualGross)],
+        ["Monthly average at " + number(r.utilizationRate) + "% sold", m(r.monthlyAverage)], ["Monthly if every day sold", m(r.monthlyAtFullCapacity)], ["Annual gross (fully sold)", m(r.annualGross)],
         ["Annual at " + number(r.utilizationRate) + "% utilization", m(r.annualAtUtilization)],
         ["Billable hours per year", `${number(r.annualBillableHours)} hours`]],
       footnote: "Utilization is the honest input: unsold days are why day rates look richer than they are.",
@@ -378,7 +378,8 @@ function viewFor(kind, v) {
       subtitle: `Up ${m(r.difference)} (${number(r.increasePercent)}%) from ${m(r.currentRate)}.`,
       details: [["Current rate", `${m(r.currentRate)} / hour`], ["New rate", `${m(r.newRate)} / hour`],
         ["Increase", `${number(r.increasePercent)}%`],
-        ["Extra per month", m(r.extraPerMonth)], ["Extra per year", m(r.extraPerYear)]],
+        ["Extra per month", m(r.extraPerMonth)], ["Extra per year", m(r.extraPerYear)],
+        ["Work you could lose and still break even", number(r.maxWorkLossRate) + "%"]],
       footnote: "Give notice, honour quoted work, and keep the explanation short. Script below.",
       script, scriptTitle: "Email script — edit before sending",
       copyText: `WorkWorth rate raise\n${m(r.currentRate)} → ${m(r.newRate)} / hour (+${number(r.increasePercent)}%)\nExtra per year: ${m(r.extraPerYear)}` };

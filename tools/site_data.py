@@ -46,9 +46,7 @@ TOOLS = [
         "description": "Work out the hourly rate you actually need from your income goal, expenses, tax, weeks worked and billable hours. Free, no sign-up, results update live.",
         "h1": "Freelance hourly rate calculator",
         "intro": (
-            "Most freelancers pick an hourly rate by looking at what other people charge, then wonder why the money never quite adds up. "
-            "This calculator works backwards instead: start with the income you want to keep, add your business costs and tax, and divide by the hours you can realistically bill. "
-            "The number you get is a floor, not a ceiling — you can charge more, but charging less means the maths stops working."
+            "I built this after doing the maths backwards one too many times. You start with what you actually want to take home, add the costs of running your business (software, insurance, the laptop that dies every three years), leave room for tax and time off, and divide by the hours you can realistically bill. Not 40 a week. Nobody bills 40 a week."
         ),
         "formula": (
             "Gross income needed = target income ÷ (1 − tax rate) + annual expenses. "
@@ -101,9 +99,7 @@ TOOLS = [
         "description": "Price a fixed-fee project from estimated hours, your rate, contingency, rush fees and expenses, so the quote still works when the job runs long.",
         "h1": "Freelance project pricing calculator",
         "intro": (
-            "Fixed-fee projects are where freelancers quietly lose money: the estimate was optimistic, revisions ran on, and the effective hourly rate sank. "
-            "This calculator builds the price up from hours, then adds room for the things that always happen — a contingency for surprises, a rush fee if the deadline is tight, and expenses at cost. "
-            "You end up with a number you can defend to a client and, more importantly, to yourself."
+            "Fixed prices go wrong in predictable places: the estimate was hopeful, the client asked for 'one more round', and suddenly you're working for half your rate. So this adds revision hours, a contingency buffer and a rush fee on top of the base hours, then splits out the deposit. If the effective hourly rate at the end looks bad, better to know now than in week three."
         ),
         "formula": (
             "Labour = (work hours + revision hours) × hourly rate. "
@@ -156,9 +152,7 @@ TOOLS = [
         "description": "See what you actually keep from freelance income after platform fees, business expenses and tax. Enter a month or a project and get your real take-home.",
         "h1": "Freelance income and take-home calculator",
         "intro": (
-            "A $10,000 month sounds great until the platform takes its cut, the software bills land, and tax is due. "
-            "This calculator strips those layers away in order so you can see the amount that is genuinely yours to spend or save. "
-            "Use it on a single project, a month, or a whole year — the proportions are what matter."
+            "A $10,000 month is not a $10,000 month. The platform takes a cut, Stripe takes a cut, the software subscriptions land, and then tax. Put the gross number in and see what's actually left. If it's a loss, it says so — no rounding that away."
         ),
         "formula": (
             "Profit before tax = gross income − platform fees − business expenses. "
@@ -207,9 +201,7 @@ TOOLS = [
         "description": "Calculate what you keep from an Upwork contract after the freelancer service fee, and what to charge so the amount you need actually lands in your account.",
         "h1": "Upwork fee calculator",
         "intro": (
-            "Upwork's freelancer service fee is not one fixed percentage any more — it varies by contract, so the fee on your next job may not match the last one. "
-            "This calculator lets you enter the fee percentage from your own contract offer and see exactly what you keep. "
-            "It also works backwards: tell it what you need to receive, and it shows the amount to charge so the fee does not short-change you."
+            "Upwork changed its fee a while back: it's no longer one flat percentage, it varies by contract (anywhere from 0 to 15%). So check the rate on your actual contract first, then put it in here. There's also a gross-up box if you want to work backwards from what you need to keep."
         ),
         "formula": (
             "Fee = contract amount × fee percentage, and you receive the rest. "
@@ -265,9 +257,7 @@ TOOLS = [
         "description": "Compare what you keep from the same payment on Fiverr, Upwork, Stripe and PayPal, including fixed per-transaction charges, before you pick where to bill.",
         "h1": "Freelance platform fee comparison calculator",
         "intro": (
-            "The same $1,000 job can leave you with very different amounts depending on where the money moves. "
-            "Marketplaces charge for bringing you the client, while payment processors only charge for moving the money — and that difference is worth seeing in plain numbers. "
-            "Enter an amount and compare what lands in your account on each route."
+            "Same job, same $1,000, wildly different amounts landing in your account depending on how the money moves. Fiverr keeps 20%. Stripe is 2.9% plus 30 cents. Direct bank transfer might cost you nothing. The rates below are editable because platforms change them whenever they feel like it."
         ),
         "formula": (
             "You keep = amount − (amount × percentage fee) − fixed fee. "
@@ -329,9 +319,7 @@ TOOLS = [
         "description": "Build a clean, itemised freelance quote with line items, tax, deposit and validity date, ready to print or save as a PDF. Free, in your browser, no sign-up.",
         "h1": "Freelance quote generator",
         "intro": (
-            "A quote is often the first document a client sees from you, and a scruffy one quietly undermines the price on it. "
-            "This generator turns your line items into a tidy, itemised quote with tax, a deposit amount and a date the price holds until. "
-            "Fill it in, check the totals, then print it or save it as a PDF to send."
+            "Quotes sent as a rushed email with a number in it tend to get argued with. This makes a tidy one instead: line items, what's included, how long the price holds. Fill it in, print it to PDF, send it. Nothing you type leaves your browser."
         ),
         "formula": (
             "Subtotal = sum of (quantity × unit price) for each line item. "
@@ -380,9 +368,7 @@ TOOLS = [
         "description": "Create a professional freelance invoice with line items, tax, amount already paid and balance due, ready to print or save as PDF. Free and no sign-up needed.",
         "h1": "Freelance invoice generator",
         "intro": (
-            "Clients pay clear invoices faster than confusing ones. "
-            "This generator builds an itemised invoice with your details, the work done, tax, anything already paid, and the balance still due — the things a client's accounts person actually looks for. "
-            "Print it or save it as a PDF and send it the day the work is finished, not at the end of the month."
+            "Most late invoices I've seen were confusing invoices — no due date, no reference, a total that doesn't match the quote. This one keeps it boring and clear: items, tax, what's already been paid, what's still owed. Boring is good. Boring gets paid."
         ),
         "formula": (
             "Subtotal = sum of (quantity × unit price) for each line item, plus tax where it applies. "
@@ -436,9 +422,7 @@ TOOLS = [
         "description": "Work out a fair monthly retainer from reserved hours and your hourly rate, with an optional discount, and see the effective rate you are really charging.",
         "h1": "Freelance monthly retainer calculator",
         "intro": (
-            "A retainer sells certainty on both sides: the client gets guaranteed access to your time, and you get income you can plan around. "
-            "This calculator prices that reserved time from your hourly rate, applies any discount you choose to offer, and shows the effective rate underneath. "
-            "That last number is the one to watch, because retainers have a way of quietly expanding."
+            "A retainer is basically selling someone a slice of your calendar every month. The question is what that slice is worth when some of it sits unused. This works it out from the hours you reserve, not just the hours they use, and shows the effective rate so a 'small discount' doesn't quietly become a big one."
         ),
         "formula": (
             "Monthly retainer = reserved hours × hourly rate × (1 − discount). "
@@ -488,9 +472,7 @@ TOOLS = [
         "description": "Find your real billable hours and utilisation rate from your working week, then see what that capacity is worth at your hourly rate over a full year.",
         "h1": "Freelance billable hours calculator",
         "intro": (
-            "You do not have forty billable hours in a forty-hour week, and pretending otherwise is how rates end up too low. "
-            "This calculator separates the hours clients pay for from the admin, marketing and gaps that fill the rest of the week. "
-            "Knowing your real capacity tells you what your rate must be — and whether you are actually full."
+            "Track a week honestly and the gap is embarrassing: meetings, email, admin, the client who calls 'for five minutes'. This adds up your entries, rounds them the way you'd round on an invoice, and shows your effective rate across all the hours — billable and not."
         ),
         "formula": (
             "Utilisation = billable hours ÷ total working hours. "
@@ -540,9 +522,7 @@ TOOLS = [
         "description": "Convert your hourly rate into a fair day rate based on real billable hours in a day, and check what a week or month of booked days adds up to.",
         "h1": "Freelance day rate calculator",
         "intro": (
-            "Plenty of clients, especially agencies and production teams, buy time by the day rather than the hour. "
-            "This calculator turns your hourly rate into a day rate using the billable hours a day genuinely contains, not the hours you spend at your desk. "
-            "It also shows what a booked week is worth, which helps when a client asks for a block of days."
+            "Agencies like buying days. Fine — but a day is not eight billable hours, it's more like six once breaks and messages eat into it. Convert your hourly rate using the hours a day really contains, and check what a week or a month of booked days adds up to at the percentage you actually sell."
         ),
         "formula": (
             "Day rate = hourly rate × billable hours per day. "
@@ -591,9 +571,7 @@ TOOLS = [
         "description": "See what a rate increase is worth over a year, how big the percentage jump is, and how many hours you could afford to lose before the raise stops paying.",
         "h1": "Freelance rate raise calculator",
         "intro": (
-            "Raising your rate feels risky, so it helps to see the numbers instead of imagining the worst. "
-            "This calculator shows the percentage increase, what it adds over a year at your current workload, and how much work you could lose before you were worse off. "
-            "That last figure is usually the one that settles the nerves."
+            "Raising rates feels like a gamble until you run the numbers. A 10% rise means you can lose about 9% of your work and still come out even — most people don't lose anywhere near that. This shows the extra money and that break-even point, and drafts the email so you don't stare at a blank screen."
         ),
         "formula": (
             "Percentage increase = (new rate − old rate) ÷ old rate. "
@@ -643,9 +621,7 @@ TOOLS = [
         "description": "Work out how much of each payment to put aside for tax, based on your profit and chosen percentage, so the tax bill never arrives as a nasty surprise.",
         "h1": "Freelance tax set-aside calculator",
         "intro": (
-            "The classic freelance mistake is spending money that was never really yours, then meeting the tax bill with an empty account. "
-            "This calculator turns your profit and a set-aside percentage into a simple rule: this much of every payment goes into a separate pot, untouched. "
-            "It takes ten seconds per invoice and removes one of the biggest stresses of working for yourself."
+            "The tax bill is only a surprise if you spent the money first. Every payment that lands has a slice that was never yours; this works out how big that slice is, after your expenses, so you can move it to a separate account the same day and forget about it."
         ),
         "formula": (
             "Amount to set aside = profit × set-aside percentage. "
@@ -699,9 +675,7 @@ TOOLS = [
         "description": "Calculate a fair late payment fee from the invoice amount, monthly rate and days overdue, and see the new total to put on a polite payment reminder.",
         "h1": "Freelance late fee calculator",
         "intro": (
-            "Late payment is part of freelance life, but it does not have to be free for the client. "
-            "This calculator works out a proportionate late fee from the invoice amount, a monthly percentage and how many days overdue the payment is. "
-            "Put the new total on a calm, factual reminder and give a fresh due date."
+            "A client paying 20 days late is borrowing your money for free. If your terms include a late fee — usually 1 to 1.5% a month — this works out what to add and gives you a reminder message that sounds calm instead of annoyed. Calm gets paid faster, in my experience."
         ),
         "formula": (
             "Late fee = invoice amount × monthly rate × (days overdue ÷ 30). "

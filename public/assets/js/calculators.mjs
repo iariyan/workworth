@@ -1,3 +1,11 @@
+// All the maths for WorkWorth lives here, as plain functions with no DOM
+// access, so the tests can import them directly. If a formula on a page
+// ever disagrees with the code, the page is wrong -- fix the page.
+//
+// Inputs arrive as strings from form fields half the time, hence the
+// little validators below. They throw with messages meant for humans,
+// because the UI shows them as-is.
+
 const finite = (value, label) => {
   if (typeof value === "string" && value.trim() === "") throw new Error(`${label} must be a valid number.`);
   const number = Number(value);
@@ -32,6 +40,9 @@ export function calculateHourlyRate({ takeHome, expenses, taxRate = 0, workingWe
   const annualBillableHours = weeks * days * billablePerDay;
   const annualBenefits = nonNegative(benefits, "Annual benefits cost");
   const margin = percentage(profitMarginRate, "Profit margin", { allowHundred: false });
+  // Gross up twice: once so tax doesn't eat the take-home target, once
+  // so the profit margin survives. Order matters less than not
+  // forgetting either, which is the usual mistake.
   const requiredAnnualRevenue = (annualExpenses + annualBenefits + target / (1 - tax)) / (1 - margin);
   return { annualBillableHours, requiredAnnualRevenue, suggestedHourlyRate: requiredAnnualRevenue / annualBillableHours, incomeGrossUp: target / (1 - tax) - target, taxRate: tax * 100, benefits: annualBenefits, profitMarginRate: margin * 100, dayRate: requiredAnnualRevenue / annualBillableHours * billablePerDay, monthlyRevenue: requiredAnnualRevenue / 12 };
 }
@@ -52,7 +63,9 @@ export function calculateProjectPrice({ baseHours, revisionHours = 0, hourlyRate
   const taxAmount = taxable * percentage(taxRate, "Tax / VAT rate");
   const estimatedQuote = taxable + taxAmount;
   const deposit = estimatedQuote * percentage(depositRate, "Deposit");
-  return { laborSubtotal, adjustedLabor, contingencyAmount: adjustedLabor - laborSubtotal, additionalExpenses, subtotal, discountAmount: discount, taxAmount, estimatedQuote, depositAmount: deposit, balanceDue: estimatedQuote - deposit, effectiveHourlyRate: estimatedQuote / (base + revisions) };
+  return { laborSubtotal, adjustedLabor, contingencyAmount: adjustedLabor - laborSubtotal, additionalExpenses, subtotal, discountAmount: discount, taxAmount, estimatedQuote, depositAmount: deposit, balanceDue: estimatedQuote - deposit, // Labour only. Counting expenses or VAT as hourly income flatters
+    // the rate and hides bad projects, so they stay out of this number.
+    effectiveHourlyRate: (adjustedLabor * (1 - percentage(discountRate, "Discount"))) / (base + revisions) };
 }
 
 export function calculateIncome({ grossRevenue, platformRate = 0, platformFixed = 0, processingRate = 0, processingFixed = 0, expenses = 0, taxRate = 0 }) {
@@ -155,7 +168,8 @@ export function calculateDayRate({ hourlyRate, hoursPerDay, daysPerWeek, working
   const annualGross = weeklyRate * weeks;
   return {
     dayRate, weeklyRate,
-    monthlyAverage: annualGross / 12,
+    monthlyAverage: (annualGross * utilization) / 12,
+    monthlyAtFullCapacity: annualGross / 12,
     annualGross,
     annualBillableHours: hours * days * weeks * utilization,
     annualAtUtilization: annualGross * utilization,
@@ -180,6 +194,9 @@ export function calculateRateRaise({ currentRate, increaseRate = 0, targetRate =
     extraPerMonth: difference * hours,
     extraPerYear: difference * hours * 12,
     hoursPerMonth: hours,
+    // The reassuring number: how much work you can afford to lose
+    // after the raise before you're worse off than today.
+    maxWorkLossRate: next > current ? (1 - current / next) * 100 : 0,
   };
 }
 
@@ -190,8 +207,10 @@ export function calculateTaxSetAside({ paymentAmount, paymentsPerMonth = 1, taxR
   const tax = percentage(taxRate, "Tax set-aside rate", { allowHundred: false });
   const expenses = percentage(expenseRate, "Expense reserve rate", { allowHundred: false });
   if (tax + expenses >= 1) throw new Error("Tax and expense reserves together must be less than 100%.");
-  const setAsidePerPayment = payment * tax;
   const expenseReservePerPayment = payment * expenses;
+  // Tax is charged on profit, not on the whole payment. Applying it
+  // to the gross amount over-reserves whenever expenses are real.
+  const setAsidePerPayment = (payment - expenseReservePerPayment) * tax;
   return {
     setAsidePerPayment, expenseReservePerPayment,
     spendablePerPayment: payment - setAsidePerPayment - expenseReservePerPayment,
@@ -202,14 +221,16 @@ export function calculateTaxSetAside({ paymentAmount, paymentsPerMonth = 1, taxR
   };
 }
 
-export function calculateLateFee({ invoiceAmount, annualRate = 0, daysLate, flatFee = 0, graceDays = 0 }) {
+export function calculateLateFee({ invoiceAmount, monthlyRate = 0, daysLate, flatFee = 0, graceDays = 0 }) {
   const amount = nonNegative(invoiceAmount, "Invoice amount");
-  const rate = percentage(annualRate, "Annual late-fee rate");
+  const rate = percentage(monthlyRate, "Monthly late-fee rate");
   const late = nonNegative(daysLate, "Days late");
   const grace = nonNegative(graceDays, "Grace period days");
   const flat = nonNegative(flatFee, "Flat late fee");
   const chargeableDays = Math.max(0, late - grace);
-  const interest = amount * rate * (chargeableDays / 365);
+  // Monthly rate, pro-rated by day. Contracts almost always quote
+  // late fees per month (1-1.5%), so the input matches the contract.
+  const interest = amount * rate * (chargeableDays / 30);
   const fee = chargeableDays > 0 ? interest + flat : 0;
   return { invoiceAmount: amount, chargeableDays, interest, flatFee: chargeableDays > 0 ? flat : 0, lateFee: fee, totalDue: amount + fee };
 }

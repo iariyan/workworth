@@ -28,6 +28,11 @@ from guides import GUIDES  # noqa: E402
 from site_data import CURRENCIES, TOOLS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+# WorkWorth static generator. One Python file, no dependencies: it
+# reads the tool/guide data and writes plain HTML into public/.
+# Deliberately boring -- the site has to be rebuildable years from
+# now with nothing but python3.
+
 PUBLIC = ROOT / "public"
 # Pinned so builds are reproducible (CI diff-checks generated output);
 # bump when guide content is revised.
@@ -136,7 +141,7 @@ FIELD_GROUPS = {
     "latefee": [
         ("Overdue invoice", [CUR,
             ("invoiceAmount", "Invoice amount", "number", "The unpaid total.", "any", "0", None, True),
-            ("annualRate", "Annual late-fee rate (%)", "number", "The rate in your agreed terms, if you have one.", "any", "0", "100", False),
+            ("monthlyRate", "Monthly late-fee rate (%)", "number", "The rate in your agreed terms, e.g. 1.5 for 1.5% per month.", "any", "0", "100", False),
             ("daysLate", "Days overdue", "number", "Days since the due date.", "1", "0", None, True),
             ("graceDays", "Grace period (days)", "number", "Days after the due date before fees start.", "1", "0", None, False),
             ("flatFee", "Flat late fee", "number", "Optional fixed charge from your terms.", "any", "0", None, False)]),
@@ -388,10 +393,10 @@ def home_body(adsense_id) -> str:
     return f'''<section class="hero home-hero"><div class="hero-copy">
 <p class="eyebrow">Free tools for independent work</p>
 <h1>Know your worth.<br><span>Price your work.</span></h1>
-<p class="hero-intro">Start with the income you want to keep. Work through the time, fees and costs behind it. Leave with a number you can explain to a client — and to yourself.</p>
+<p class="hero-intro">Most pricing advice tells you to look at what other freelancers charge. That never worked for me, so these tools start from the other end: what you want to earn, what your costs are, and how many hours you can actually bill.</p>
 <div class="hero-actions"><a class="button button-primary" href="/hourly-rate-calculator/">Calculate my hourly rate</a>
 <a class="text-link" href="/tools/">Browse all {len(TOOLS)} tools</a></div>
-<p class="micro-trust">No account. No upload. Every calculation runs in this browser tab.</p></div>
+<p class="micro-trust">Free, no account, and your numbers never leave this tab.</p></div>
 <aside class="mini-calc" aria-label="Quick hourly rate estimate">
 <p class="note-label">Quick check · illustrative</p>
 <div class="field"><label for="mini-takehome">Take-home goal per year ($)</label>
@@ -405,18 +410,18 @@ def home_body(adsense_id) -> str:
 <a class="text-link" href="/hourly-rate-calculator/">Do it properly →</a></aside></section>
 
 <section class="section-section intro-band"><div class="section-kicker"><span>Start with the math</span></div>
-<div><h2>A price is a set of choices, not a mystery.</h2>
-<p>Most freelance pricing advice starts with what other people charge. WorkWorth starts at the other end: the income you need, the hours you can honestly sell, and the costs in between. Change an assumption and watch what moves — that is the whole method.</p></div></section>
+<div><h2>Why start from your own numbers?</h2>
+<p>Because someone else's rate tells you nothing about your rent, your tax bill or how many weeks you take off. Put your own figures in, change one, and see what it does to the result. That's really all this site does — the formulas are printed on every page so you can check my working.</p></div></section>
 
 <section id="tools" class="section-section tool-index"><div class="section-kicker"><span>The toolkit</span></div>
-<div class="tool-index-content"><header class="section-heading"><h2>{len(TOOLS)} tools for the work behind your work.</h2>
-<p>Use one on its own, or follow the chain from an income goal to a client-ready document. Numbers you save stay on your device and carry between tools.</p></header>
+<div class="tool-index-content"><header class="section-heading"><h2>The tools</h2>
+<p>Use whichever one you need. If you save a rate in one, the others pick it up, so you don't type the same number five times.</p></header>
 {directory(TOOLS)}</div></section>
 
 {ad_slot(adsense_id, "home-mid")}
 
 <section class="section-section workflow-section"><div class="section-kicker"><span>How it chains together</span></div>
-<div><header class="section-heading"><h2>From a rate to a paid invoice.</h2></header>
+<div><header class="section-heading"><h2>How they fit together</h2></header>
 <ol class="workflow">
 <li><a href="/hourly-rate-calculator/"><strong>Set the rate</strong><span>Income goal in, hourly rate out.</span></a></li>
 <li><a href="/freelance-project-pricing-calculator/"><strong>Price the project</strong><span>Hours, revisions, contingency, deposit.</span></a></li>
@@ -426,23 +431,23 @@ def home_body(adsense_id) -> str:
 </ol></div></section>
 
 <section class="section-section guide-preview"><div class="section-kicker"><span>Guides</span></div>
-<div><header class="section-heading"><h2>The thinking behind the numbers.</h2>
-<p>Short, practical guides with worked examples — no market-rate folklore, no invented statistics.</p></header>
+<div><header class="section-heading"><h2>Guides</h2>
+<p>Longer explanations for when a calculator alone isn't enough, with the numbers worked through step by step.</p></header>
 <div class="guide-list">{guide_cards}</div>
 <p><a class="text-link" href="/guides/">All guides →</a></p></div></section>
 
 <section class="section-section method-strip"><div class="section-kicker"><span>Principles</span></div>
 <div class="method-cards">
-<article class="method-card method-card-large"><h2>Every assumption is visible.</h2>
-<p>Formulas are printed on the page, examples are labelled illustrative, and fee presets link to the official source with the date they were checked. If a number cannot be sourced, you enter it yourself.</p></article>
-<article class="method-card"><h2>Your information stays local.</h2>
-<p>Calculations run in the page. Saved scenarios live in your browser's local storage, under your control, and can be deleted any time.</p></article>
-<article class="method-card"><h2>No single price fits everyone.</h2>
-<p>A result here is a planning point, not a promise about what a client will pay. The honest number is the starting point for the conversation.</p></article>
+<article class="method-card method-card-large"><h2>Nothing hidden</h2>
+<p>Every formula is on the page. Examples say they're examples. Fee presets link to the platform's own pricing page with the date I last checked, and you can overwrite them when they change.</p></article>
+<article class="method-card"><h2>Your numbers stay yours</h2>
+<p>There's no server collecting this. Saved scenarios sit in your browser's local storage and you can delete them whenever.</p></article>
+<article class="method-card"><h2>It's a starting point</h2>
+<p>A calculator can't tell you what a client will pay. It can tell you what you need to charge for the work to be worth it, which is the part people usually skip.</p></article>
 </div></section>
 
-<section class="closing-cta"><div class="closing-cta-inner"><p class="eyebrow">Make your next number make sense</p>
-<h2>Build your rate from the life you want to fund.</h2>
+<section class="closing-cta"><div class="closing-cta-inner"><p class="eyebrow">Start here</p>
+<h2>Work out your rate first. Everything else builds on it.</h2>
 <a class="button button-light" href="/hourly-rate-calculator/">Start with the hourly rate tool</a></div></section>'''
 
 

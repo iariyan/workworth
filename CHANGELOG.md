@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.1 — 2026-12-27
+
+Fixes from an outside review of the calculators:
+
+- Late fee: the page said monthly rate but the calculator took an
+  annual one. Input is monthly now, matching the formula and example
+  ($2,000, 1.5%/month, 20 days = $20).
+- Rate raise: result now shows how much work you can lose and still
+  break even (10% raise ≈ 9.1%).
+- Project pricing: effective hourly rate no longer counts expenses
+  or tax as income.
+- Day rate: monthly average now uses your utilization instead of
+  assuming every day sells; full-capacity figure shown separately.
+- Tax set-aside: percentage applies to profit after expenses, as
+  the page always claimed.
+- Rewrote tool intros and homepage copy in a plainer voice.
+
 ## 2.0.0 — 2026-12-27
 
 A ground-up upgrade of the original six-tool MVP.

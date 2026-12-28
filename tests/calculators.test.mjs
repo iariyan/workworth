@@ -100,7 +100,7 @@ test("project discount, tax and deposit split", () => {
   assert.equal(r.estimatedQuote, 1080);
   assert.equal(r.depositAmount, 540);
   assert.equal(r.balanceDue, 540);
-  assert.equal(r.effectiveHourlyRate, 108);
+  assert.equal(r.effectiveHourlyRate, 90); // labour only, after discount; tax excluded
 });
 
 test("quote discount, tax and balance due", () => {
@@ -142,12 +142,15 @@ test("day rate conversion with utilization", () => {
   assert.equal(r.dayRate, 450);
   assert.equal(r.annualGross, 103500);
   assert.equal(r.annualAtUtilization, 72450);
+  assert.equal(r.monthlyAverage, 72450 / 12);
+  assert.equal(r.monthlyAtFullCapacity, 103500 / 12);
 });
 
 test("rate raise by percent and by target", () => {
   const pct = calculateRateRaise({ currentRate: 80, increaseRate: 10, hoursPerMonth: 80 });
   assert.equal(pct.newRate, 88);
   assert.equal(pct.extraPerYear, 7680);
+  assert.ok(Math.abs(pct.maxWorkLossRate - 100 / 11) < 1e-9); // 10% raise: can lose ~9.09% of work
   const target = calculateRateRaise({ currentRate: 80, targetRate: 100, hoursPerMonth: 10 });
   assert.equal(target.increasePercent, 25);
   assert.throws(() => calculateRateRaise({ currentRate: 0, increaseRate: 10 }), /greater than 0/);
@@ -155,16 +158,18 @@ test("rate raise by percent and by target", () => {
 
 test("tax set-aside splits a payment", () => {
   const r = calculateTaxSetAside({ paymentAmount: 4000, paymentsPerMonth: 2, taxRate: 25, expenseRate: 10 });
-  assert.equal(r.setAsidePerPayment, 1000);
-  assert.equal(r.spendablePerPayment, 2600);
-  assert.equal(r.setAsidePerQuarter, 6000);
+  // tax applies to profit after the 10% expense reserve: (4000-400)*25%
+  assert.equal(r.setAsidePerPayment, 900);
+  assert.equal(r.spendablePerPayment, 2700);
+  assert.equal(r.setAsidePerQuarter, 5400);
   assert.throws(() => calculateTaxSetAside({ paymentAmount: 100, taxRate: 80, expenseRate: 30 }), /less than 100%/);
 });
 
 test("late fee respects the grace period", () => {
-  const r = calculateLateFee({ invoiceAmount: 2500, annualRate: 12, daysLate: 30 });
-  assert.ok(Math.abs(r.lateFee - 24.6575) < 0.01);
-  const grace = calculateLateFee({ invoiceAmount: 2500, annualRate: 12, daysLate: 10, graceDays: 14, flatFee: 25 });
+  const r = calculateLateFee({ invoiceAmount: 2000, monthlyRate: 1.5, daysLate: 20 });
+  assert.equal(r.lateFee, 20); // matches the worked example on the page
+  assert.equal(r.totalDue, 2020);
+  const grace = calculateLateFee({ invoiceAmount: 2500, monthlyRate: 1.5, daysLate: 10, graceDays: 14, flatFee: 25 });
   assert.equal(grace.lateFee, 0);
   assert.equal(grace.totalDue, 2500);
 });
