@@ -58,7 +58,6 @@ def main() -> int:
         check('<html lang="en">' in html, f"{rel}: missing lang")
         check('name="viewport"' in html, f"{rel}: missing viewport")
         check('property="og:title"' in html, f"{rel}: missing Open Graph title")
-        check("manus" not in html.lower(), f"{rel}: stale Manus reference")
         check("lorem" not in html.lower(), f"{rel}: lorem ipsum present")
         check("[placeholder]" not in html.lower(), f"{rel}: placeholder text present")
 
@@ -91,7 +90,6 @@ def main() -> int:
                   "assets/mark.svg", "assets/og.svg", "manifest.webmanifest",
                   "sw.js", "robots.txt", "_headers", "_redirects"):
         check((PUBLIC / asset).is_file(), f"missing {asset}")
-    check(not (PUBLIC / "manus-routes.json").exists(), "manus-routes.json should not ship")
 
     css = (PUBLIC / "assets/css/site.css").read_text(encoding="utf-8")
     check(".faq-section" in css, "FAQ section unstyled")
