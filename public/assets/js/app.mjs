@@ -580,7 +580,6 @@ function updateDocument(form, shouldFocus = false) {
     p.dataset.csvText = doc.items.map((i) => `"${i.description.replaceAll('"', '""')}",${i.quantity},${i.unitPrice},${i.lineTotal}`).join("\n")
       + `\n"Total",,,${doc.total}`;
     announce(`${docName} total ${m(headline)}`);
-    syncUrl(form);
   } catch (error) {
     showPanelError(error.message || "Check the details and try again.");
   }
@@ -622,7 +621,6 @@ function updateBillable(form, shouldFocus = false) {
       footnote: "The effective rate is the honest one: it prices the admin and marketing hours too.",
       copyText: `WorkWorth billable hours\nBillable: ${number(r.roundedBillableHours)} hours\nAmount to bill: ${m(r.amountToBill)}\nEffective rate: ${m(r.effectiveRate)} / hour`,
     });
-    syncUrl(form);
   } catch (error) {
     showPanelError(error.message || "Check the values and try again.");
   }
@@ -667,15 +665,21 @@ function formState(form) {
   }
   return state;
 }
-function syncUrl(form) {
+// Build a share link only when the user asks for one. Form data goes
+// in the fragment (after #), never the query string: fragments are not
+// sent to the server on refresh and stay out of server logs. Writing
+// inputs into the address bar on every calculation would also leave
+// client names and amounts sitting in browser history, which breaks
+// the promise that numbers stay in the browser.
+function shareUrl(form) {
   const state = formState(form);
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(state)) {
     params.set(key, Array.isArray(value) ? JSON.stringify(value) : value);
   }
   const embed = new URLSearchParams(location.search).get("embed");
-  if (embed) params.set("embed", embed);
-  history.replaceState(null, "", `${location.pathname}?${params.toString()}`);
+  const query = embed ? `?embed=${encodeURIComponent(embed)}` : "";
+  return `${location.origin}${location.pathname}${query}#${params.toString()}`;
 }
 function applyState(form, state) {
   const kind = form.dataset.calculator;
@@ -727,7 +731,6 @@ function runForm(form, shouldFocus = false) {
   }
   try {
     renderResult(viewFor(kind, values));
-    syncUrl(form);
   } catch (error) {
     showPanelError(error.message || "Check the values and try again.");
   }
@@ -807,8 +810,15 @@ for (const form of $$(document, "form[data-calculator]")) {
     } catch { /* ignore */ }
   }
 
-  // Restore from share link.
-  const params = new URLSearchParams(location.search);
+  // Restore from share link. Current links carry data in the fragment;
+  // older links used the query string, so read that too -- then scrub
+  // it from the address bar so the data stops travelling to the server.
+  const fromHash = location.hash.length > 1;
+  const params = new URLSearchParams(fromHash ? location.hash.slice(1) : location.search);
+  if (!fromHash && [...params.keys()].some((k) => k !== "embed")) {
+    const embed = params.get("embed");
+    history.replaceState(null, "", location.pathname + (embed ? `?embed=${encodeURIComponent(embed)}` : ""));
+  }
   const state = {};
   for (const [key, value] of params.entries()) {
     if (key === "embed") continue;
@@ -905,8 +915,7 @@ for (const form of $$(document, "form[data-calculator]")) {
     setStatus(await copyText(p.dataset.scriptText) ? "Script copied." : "Clipboard unavailable — select and copy the script instead.");
   });
   $(p, "[data-share-link]")?.addEventListener("click", async () => {
-    syncUrl(form);
-    setStatus(await copyText(location.href) ? "Share link copied. It contains these inputs." : "Copy the address bar link to share these inputs.");
+    setStatus(await copyText(shareUrl(form)) ? "Share link copied. It contains these inputs." : "Clipboard unavailable, so the share link could not be copied.");
   });
   $(p, "[data-save-scenario]")?.addEventListener("click", () => {
     const saved = loadSaved(kind);

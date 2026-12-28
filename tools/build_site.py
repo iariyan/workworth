@@ -614,7 +614,7 @@ def info_body(kind: str, adsense_id) -> str:
 <p>Calculator inputs and document details are processed in your browser. WorkWorth has no accounts, no database and no application server receiving your numbers. Nothing you type into a calculator is uploaded.</p></section>
 <section><h2>What is stored on your device</h2>
 <p>Three things, all in your browser's local storage and all under your control: your colour-theme choice; scenarios you explicitly save with the Save button; and, if you calculate an hourly rate, that rate so other tools can prefill it. Clearing your browser's site data deletes all of it. The <a href="/cookies/">cookies &amp; local storage page</a> lists each item.</p>
-<p>Share links encode the inputs in the URL itself. Anyone you send the link to can see those numbers, so treat a share link like the figures it contains.</p></section>
+<p>Share links are only created when you press the share button, and the inputs sit in the part of the URL after the # sign, which browsers do not send to the server. Anyone you send the link to can still see those numbers, so treat a share link like the figures it contains. Just calculating does not put anything in your address bar or history.</p></section>
 <section><h2>Hosting and technical logs</h2>
 <p>The site is static files served by a hosting provider, which may process standard technical logs (IP address, browser type, pages requested) to operate and secure the service. WorkWorth itself runs no analytics and sets no tracking cookies.</p></section>
 <section><h2>Advertising</h2>
@@ -648,7 +648,7 @@ def info_body(kind: str, adsense_id) -> str:
 <section><h2>Third parties</h2>
 <p>Typefaces are loaded from Google Fonts. If advertising is enabled in future, Google AdSense may set cookies for ad delivery and measurement, including personalised ads where permitted. That change will be announced on the <a href="/privacy/">privacy page</a> before it happens, with consent controls where the law requires them.</p></section>
 <section><h2>Share links</h2>
-<p>A share link carries calculator inputs in the URL. It is not a cookie, but it does mean the numbers travel with the link — worth knowing before you paste one into a public place.</p></section>'''
+<p>A share link carries calculator inputs after the # in the URL, and only exists if you press the share button. It is not a cookie, but the numbers travel with the link — worth knowing before you paste one into a public place.</p></section>'''
         aside = "No tracking cookies. Three functional items, listed in full."
     return (f'<div class="info-layout"><aside class="info-aside"><p>{esc(aside)}</p></aside>'
             f'<div class="prose">{inner}</div></div>')
