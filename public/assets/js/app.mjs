@@ -629,6 +629,22 @@ function updateBillable(form, shouldFocus = false) {
 }
 
 // ---------- share / save / export ----------
+// Clipboard API needs a secure context and sometimes a permission the
+// browser just won't grant. Fall back to the old textarea trick so the
+// copy buttons never silently do nothing.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
 function formState(form) {
   const state = {};
   for (const input of $$(form, "[data-field]")) {
@@ -882,18 +898,15 @@ for (const form of $$(document, "form[data-calculator]")) {
   const setStatus = (text) => { const s = status(); if (s) s.textContent = text; };
   $(p, "[data-copy-result]")?.addEventListener("click", async () => {
     if (!p.dataset.copyText) return;
-    try { await navigator.clipboard.writeText(p.dataset.copyText); setStatus("Breakdown copied."); }
-    catch { setStatus("Clipboard unavailable — select and copy the result text instead."); }
+    setStatus(await copyText(p.dataset.copyText) ? "Breakdown copied." : "Clipboard unavailable — select and copy the result text instead.");
   });
   $(p, "[data-copy-script]")?.addEventListener("click", async () => {
     if (!p.dataset.scriptText) return;
-    try { await navigator.clipboard.writeText(p.dataset.scriptText); setStatus("Script copied."); }
-    catch { setStatus("Clipboard unavailable — select and copy the script instead."); }
+    setStatus(await copyText(p.dataset.scriptText) ? "Script copied." : "Clipboard unavailable — select and copy the script instead.");
   });
   $(p, "[data-share-link]")?.addEventListener("click", async () => {
     syncUrl(form);
-    try { await navigator.clipboard.writeText(location.href); setStatus("Share link copied. It contains these inputs."); }
-    catch { setStatus("Copy the address bar link to share these inputs."); }
+    setStatus(await copyText(location.href) ? "Share link copied. It contains these inputs." : "Copy the address bar link to share these inputs.");
   });
   $(p, "[data-save-scenario]")?.addEventListener("click", () => {
     const saved = loadSaved(kind);

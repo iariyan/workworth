@@ -393,7 +393,7 @@ def home_body(adsense_id) -> str:
     return f'''<section class="hero home-hero"><div class="hero-copy">
 <p class="eyebrow">Free tools for independent work</p>
 <h1>Know your worth.<br><span>Price your work.</span></h1>
-<p class="hero-intro">Most pricing advice tells you to look at what other freelancers charge. That never worked for me, so these tools start from the other end: what you want to earn, what your costs are, and how many hours you can actually bill.</p>
+<p class="hero-intro">Most pricing advice tells you to look at what other freelancers charge. These tools start from the other end: what you want to earn, what your costs are, and how many hours you can actually bill.</p>
 <div class="hero-actions"><a class="button button-primary" href="/hourly-rate-calculator/">Calculate my hourly rate</a>
 <a class="text-link" href="/tools/">Browse all {len(TOOLS)} tools</a></div>
 <p class="micro-trust">Free, no account, and your numbers never leave this tab.</p></div>
@@ -411,7 +411,7 @@ def home_body(adsense_id) -> str:
 
 <section class="section-section intro-band"><div class="section-kicker"><span>Start with the math</span></div>
 <div><h2>Why start from your own numbers?</h2>
-<p>Because someone else's rate tells you nothing about your rent, your tax bill or how many weeks you take off. Put your own figures in, change one, and see what it does to the result. That's really all this site does — the formulas are printed on every page so you can check my working.</p></div></section>
+<p>Because someone else's rate tells you nothing about your rent, your tax bill or how many weeks you take off. Put your own figures in, change one, and see what it does to the result. That's really all this site does — the formulas are printed on every page so you can check the working.</p></div></section>
 
 <section id="tools" class="section-section tool-index"><div class="section-kicker"><span>The toolkit</span></div>
 <div class="tool-index-content"><header class="section-heading"><h2>The tools</h2>
@@ -439,7 +439,7 @@ def home_body(adsense_id) -> str:
 <section class="section-section method-strip"><div class="section-kicker"><span>Principles</span></div>
 <div class="method-cards">
 <article class="method-card method-card-large"><h2>Nothing hidden</h2>
-<p>Every formula is on the page. Examples say they're examples. Fee presets link to the platform's own pricing page with the date I last checked, and you can overwrite them when they change.</p></article>
+<p>Every formula is on the page. Examples say they're examples. Fee presets link to the platform's own pricing page with the date they were last checked, and you can overwrite them when they change.</p></article>
 <article class="method-card"><h2>Your numbers stay yours</h2>
 <p>There's no server collecting this. Saved scenarios sit in your browser's local storage and you can delete them whenever.</p></article>
 <article class="method-card"><h2>It's a starting point</h2>

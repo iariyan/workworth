@@ -46,11 +46,10 @@ TOOLS = [
         "description": "Work out the hourly rate you actually need from your income goal, expenses, tax, weeks worked and billable hours. Free, no sign-up, results update live.",
         "h1": "Freelance hourly rate calculator",
         "intro": (
-            "I built this after doing the maths backwards one too many times. You start with what you actually want to take home, add the costs of running your business (software, insurance, the laptop that dies every three years), leave room for tax and time off, and divide by the hours you can realistically bill. Not 40 a week. Nobody bills 40 a week."
+            "Most rates are picked by copying someone else's, which is how people end up busy and broke. Start instead with what you actually want to take home, add the costs of running your business (software, insurance, the laptop that dies every three years), leave room for tax and time off, and divide by the hours you can realistically bill. Not 40 a week. Nobody bills 40 a week."
         ),
         "formula": (
-            "Gross income needed = target income ÷ (1 − tax rate) + annual expenses. "
-            "Hourly rate = gross income needed ÷ (weeks worked × days per week × billable hours per day)."
+            "Annual billable hours = weeks × days per week × billable hours per day. Revenue needed = (expenses + benefits + take-home target ÷ (1 − tax rate)) ÷ (1 − profit margin). Hourly rate = revenue needed ÷ annual billable hours."
         ),
         "explanation": (
             "The part people get wrong is billable hours. An eight-hour day rarely contains eight billable hours once email, admin, marketing and gaps between projects are counted, so be honest and use five or six if that is closer to your week. "
@@ -102,8 +101,7 @@ TOOLS = [
             "Fixed prices go wrong in predictable places: the estimate was hopeful, the client asked for 'one more round', and suddenly you're working for half your rate. So this adds revision hours, a contingency buffer and a rush fee on top of the base hours, then splits out the deposit. If the effective hourly rate at the end looks bad, better to know now than in week three."
         ),
         "formula": (
-            "Labour = (work hours + revision hours) × hourly rate. "
-            "Total = labour × (1 + contingency) × (1 + rush fee) + expenses."
+            "Labour = (work hours + revision hours) × hourly rate, then × (1 + contingency) × (1 + rush fee). Subtotal = adjusted labour + expenses. Total = subtotal × (1 − discount) × (1 + tax/VAT). Deposit = total × deposit percentage. Effective hourly rate = adjusted labour × (1 − discount) ÷ total hours (expenses and tax excluded)."
         ),
         "explanation": (
             "Revision hours deserve their own line because they are the first thing forgotten in an estimate. Even a tidy project usually needs a round or two of changes, calls and fixes. "
@@ -155,8 +153,7 @@ TOOLS = [
             "A $10,000 month is not a $10,000 month. The platform takes a cut, Stripe takes a cut, the software subscriptions land, and then tax. Put the gross number in and see what's actually left. If it's a loss, it says so — no rounding that away."
         ),
         "formula": (
-            "Profit before tax = gross income − platform fees − business expenses. "
-            "Take-home = profit before tax × (1 − tax rate)."
+            "Fees = platform percentage + platform fixed fee + processing percentage + processing fixed fee. Profit before tax = gross revenue − fees − business expenses. Tax applies only if profit is positive. Take-home = profit before tax − tax."
         ),
         "explanation": (
             "Order matters here. Platform fees come off the top because you never receive that money, and expenses come next because they are the cost of earning the income. "
@@ -322,8 +319,7 @@ TOOLS = [
             "Quotes sent as a rushed email with a number in it tend to get argued with. This makes a tidy one instead: line items, what's included, how long the price holds. Fill it in, print it to PDF, send it. Nothing you type leaves your browser."
         ),
         "formula": (
-            "Subtotal = sum of (quantity × unit price) for each line item. "
-            "Total = subtotal + tax, and the deposit due is the chosen percentage of that total."
+            "Subtotal = sum of (quantity × unit price) for each line item. Total = subtotal × (1 − discount) × (1 + tax/VAT)."
         ),
         "explanation": (
             "Itemise enough that the client can see what they are paying for, but not so much that every line becomes a negotiation. Grouping work into three to six clear items usually reads best. "
@@ -368,11 +364,10 @@ TOOLS = [
         "description": "Create a professional freelance invoice with line items, tax, amount already paid and balance due, ready to print or save as PDF. Free and no sign-up needed.",
         "h1": "Freelance invoice generator",
         "intro": (
-            "Most late invoices I've seen were confusing invoices — no due date, no reference, a total that doesn't match the quote. This one keeps it boring and clear: items, tax, what's already been paid, what's still owed. Boring is good. Boring gets paid."
+            "Late invoices are often confusing invoices — no due date, no reference, a total that doesn't match the quote. This one keeps it boring and clear: items, tax, what's already been paid, what's still owed. Boring is good. Boring gets paid."
         ),
         "formula": (
-            "Subtotal = sum of (quantity × unit price) for each line item, plus tax where it applies. "
-            "Balance due = invoice total − amount already paid."
+            "Subtotal = sum of (quantity × unit price) for each line item. Total = subtotal × (1 − discount) × (1 + tax/VAT). Balance due = total − amount already paid."
         ),
         "explanation": (
             "Give every invoice a unique number and keep a copy; your future self, doing taxes, will be grateful. "
@@ -425,8 +420,7 @@ TOOLS = [
             "A retainer is basically selling someone a slice of your calendar every month. The question is what that slice is worth when some of it sits unused. This works it out from the hours you reserve, not just the hours they use, and shows the effective rate so a 'small discount' doesn't quietly become a big one."
         ),
         "formula": (
-            "Monthly retainer = reserved hours × hourly rate × (1 − discount). "
-            "Effective rate = monthly retainer ÷ hours actually used."
+            "Monthly retainer = reserved hours × hourly rate × (1 − discount) × (1 + premium). Effective rate = monthly retainer ÷ hours actually used. Overage is billed separately at the overage rate."
         ),
         "explanation": (
             "A discount can make sense — guaranteed monthly income is worth something — but keep it modest and deliberate, not a reflex. "
@@ -475,8 +469,7 @@ TOOLS = [
             "Track a week honestly and the gap is embarrassing: meetings, email, admin, the client who calls 'for five minutes'. This adds up your entries, rounds them the way you'd round on an invoice, and shows your effective rate across all the hours — billable and not."
         ),
         "formula": (
-            "Utilisation = billable hours ÷ total working hours. "
-            "Annual capacity value = billable hours per week × weeks worked × hourly rate."
+            "Each billable entry is rounded up to the chosen increment (for example 15 minutes), then added up. Amount to bill = rounded billable hours × hourly rate. Effective rate = amount to bill ÷ all hours worked, billable and not."
         ),
         "explanation": (
             "Track a normal week or two before trusting your guess; most people overestimate billable time by a surprising amount. "
@@ -525,8 +518,7 @@ TOOLS = [
             "Agencies like buying days. Fine — but a day is not eight billable hours, it's more like six once breaks and messages eat into it. Convert your hourly rate using the hours a day really contains, and check what a week or a month of booked days adds up to at the percentage you actually sell."
         ),
         "formula": (
-            "Day rate = hourly rate × billable hours per day. "
-            "Weekly value = day rate × days booked per week."
+            "Day rate = hourly rate × billable hours per day. Weekly value = day rate × days per week. Monthly average = day rate × days per week × working weeks × utilization ÷ 12."
         ),
         "explanation": (
             "The trap is multiplying by eight. A working day includes breaks, messages and setup, so six billable hours is a more honest basis for most people — and if a client books your whole day, they are also buying the fact that you cannot sell that time to anyone else. "
@@ -574,8 +566,7 @@ TOOLS = [
             "Raising rates feels like a gamble until you run the numbers. A 10% rise means you can lose about 9% of your work and still come out even — most people don't lose anywhere near that. This shows the extra money and that break-even point, and drafts the email so you don't stare at a blank screen."
         ),
         "formula": (
-            "Percentage increase = (new rate − old rate) ÷ old rate. "
-            "Extra annual income = rate increase × billable hours per week × weeks worked."
+            "Percentage increase = (new rate − old rate) ÷ old rate. Extra income = rate increase × billable hours. Break-even work loss = 1 − (old rate ÷ new rate): lose less than that share of work and the raise still pays."
         ),
         "explanation": (
             "Small increases compound quietly: a few dollars an hour, across a year of billable time, is real money. "
@@ -675,7 +666,7 @@ TOOLS = [
         "description": "Calculate a fair late payment fee from the invoice amount, monthly rate and days overdue, and see the new total to put on a polite payment reminder.",
         "h1": "Freelance late fee calculator",
         "intro": (
-            "A client paying 20 days late is borrowing your money for free. If your terms include a late fee — usually 1 to 1.5% a month — this works out what to add and gives you a reminder message that sounds calm instead of annoyed. Calm gets paid faster, in my experience."
+            "A client paying 20 days late is borrowing your money for free. If your terms include a late fee — usually 1 to 1.5% a month — this works out what to add and gives you a reminder message that sounds calm instead of annoyed. Calm tends to get paid faster than annoyed."
         ),
         "formula": (
             "Late fee = invoice amount × monthly rate × (days overdue ÷ 30). "
